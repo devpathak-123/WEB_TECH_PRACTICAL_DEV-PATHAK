@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show Hide & Toggle Class</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+            width: 400px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .highlight {
+            background-color: yellow;
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+        }
+    </style>
+
+    <script>
+        function showText() {
+            document.getElementById("text").style.display = "block";
+        }
+
+        function hideText() {
+            document.getElementById("text").style.display = "none";
+        }
+
+        function toggleClass() {
+            document.getElementById("text").classList.toggle("highlight");
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Show / Hide & Toggle Class Demo</h2>
+
+        <p id="text" class="hidden">
+            This text can be shown, hidden, and highlighted.
+        </p>
+
+        <button onclick="showText()">Show</button>
+        <button onclick="hideText()">Hide</button>
+        <button onclick="toggleClass()">Toggle Highlight</button>
+    </div>
+
+</body>
+</html>

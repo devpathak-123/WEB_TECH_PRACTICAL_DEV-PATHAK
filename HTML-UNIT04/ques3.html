@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Event Listeners</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+            width: 450px;
+        }
+
+        #hoverBox {
+            width: 200px;
+            height: 80px;
+            background-color: lightblue;
+            text-align: center;
+            line-height: 80px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Event Listener Demo</h2>
+
+        <div id="hoverBox">Hover or Click Me</div>
+
+        <button id="addBtn">Add Click Event</button>
+        <button id="removeBtn">Remove Click Event</button>
+
+        <p id="output">Press any key on keyboard...</p>
+    </div>
+
+    <script>
+        var box = document.getElementById("hoverBox");
+        var output = document.getElementById("output");
+
+        function boxClicked() {
+            output.innerHTML = "Box clicked using addEventListener()";
+        }
+
+        // Mouse over event
+        box.addEventListener("mouseover", function () {
+            box.style.backgroundColor = "lightgreen";
+        });
+
+        box.addEventListener("mouseout", function () {
+            box.style.backgroundColor = "lightblue";
+        });
+
+        // Add click event
+        document.getElementById("addBtn").addEventListener("click", function () {
+            box.addEventListener("click", boxClicked);
+            output.innerHTML = "Click event added to box";
+        });
+
+        // Remove click event
+        document.getElementById("removeBtn").addEventListener("click", function () {
+            box.removeEventListener("click", boxClicked);
+            output.innerHTML = "Click event removed from box";
+        });
+
+        // Keyboard event
+        document.addEventListener("keydown", function (event) {
+            output.innerHTML = "Key pressed: " + event.key;
+        });
+    </script>
+
+</body>
+</html>

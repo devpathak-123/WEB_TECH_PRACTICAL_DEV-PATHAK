@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Web Page</title>
+
+    <style>
+        /* Default Mobile View */
+        body {
+            background-color: lightcoral;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+        }
+
+        /* Tablets (min-width: 600px) */
+        @media (min-width: 600px) {
+            body {
+                background-color: lightblue;
+            }
+
+            .container {
+                width: 80%;
+            }
+        }
+
+        /* Laptops (min-width: 992px) */
+        @media (min-width: 992px) {
+            body {
+                background-color: lightgreen;
+            }
+
+            .container {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Responsive Web Page</h2>
+        <p>
+            Resize the browser window to see the background color and layout change.
+        </p>
+    </div>
+
+</body>
+</html>

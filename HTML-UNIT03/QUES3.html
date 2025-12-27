@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Functions & Scope</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+            width: 600px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+    </style>
+
+    <script>
+        /* -------- User Defined Function -------- */
+        function greetUser(name) {
+            return "Hello " + name + "!";
+        }
+
+        function showScope() {
+            var output = "";
+
+            /* -------- var Scope -------- */
+            if (true) {
+                var x = 10;
+                output += "Inside block (var x): " + x + "<br>";
+            }
+            output += "Outside block (var x): " + x + "<br><br>";
+
+            /* -------- let Scope -------- */
+            if (true) {
+                let y = 20;
+                output += "Inside block (let y): " + y + "<br>";
+            }
+            output += "Outside block (let y): Not Accessible<br><br>";
+
+            /* -------- const Scope -------- */
+            if (true) {
+                const z = 30;
+                output += "Inside block (const z): " + z + "<br>";
+            }
+            output += "Outside block (const z): Not Accessible<br>";
+
+            document.getElementById("result").innerHTML = output;
+        }
+
+        function runProgram() {
+            var message = greetUser("Student");
+            document.getElementById("greet").innerHTML = message;
+
+            showScope();
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>User Defined Functions & Scope Demo</h2>
+
+        <button onclick="runProgram()">Run Program</button>
+
+        <p id="greet"></p>
+        <p id="result"></p>
+    </div>
+
+</body>
+</html>

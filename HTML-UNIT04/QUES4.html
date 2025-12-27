@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Create, Append & Remove</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+            width: 500px;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>DOM Manipulation (Create / Append / Modify / Remove)</h2>
+
+        <ul id="list">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+
+        <button onclick="addItem()">Add Item</button>
+        <button onclick="modifyItem()">Modify Last Item</button>
+        <button onclick="removeItem()">Remove Last Item</button>
+    </div>
+
+    <script>
+        let count = 3;
+
+        // CREATE & APPEND
+        function addItem() {
+            var li = document.createElement("li");
+            li.innerHTML = "Item " + count;
+            document.getElementById("list").appendChild(li);
+            count++;
+        }
+
+        // MODIFY CHILD
+        function modifyItem() {
+            var list = document.getElementById("list");
+            if (list.lastElementChild) {
+                list.lastElementChild.innerHTML = "Modified Item";
+            }
+        }
+
+        // REMOVE CHILD
+        function removeItem() {
+            var list = document.getElementById("list");
+            if (list.lastElementChild) {
+                list.removeChild(list.lastElementChild);
+            }
+        }
+    </script>
+
+</body>
+</html>

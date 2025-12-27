@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+            width: 500px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+        }
+    </style>
+
+    <script>
+        function changeById() {
+            document.getElementById("text1").innerHTML =
+                "Text changed using getElementById()";
+        }
+
+        function changeByQuery() {
+            document.querySelector(".text2").innerHTML =
+                "Text changed using querySelector()";
+        }
+
+        function changeAll() {
+            document.getElementById("result").innerHTML =
+                "<b>Content updated using innerHTML</b>";
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>DOM Manipulation Example</h2>
+
+        <p id="text1">This text will change using getElementById()</p>
+        <p class="text2">This text will change using querySelector()</p>
+
+        <button onclick="changeById()">Change by ID</button>
+        <button onclick="changeByQuery()">Change by QuerySelector</button>
+        <button onclick="changeAll()">Change Result</button>
+
+        <p id="result">Result will appear here</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inline, Internal & External CSS</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        h2 {
+            color: blue;
+            text-align: center;
+        }
+
+        p {
+            font-size: 18px;
+            color: purple;
+        }
+
+        body {
+            background-color: aquamarine;
+        }
+    </style>
+
+    <!-- EXTERNAL CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- INLINE CSS -->
+    <h1 style="color:red; text-align:center;">
+        This is Inline CSS
+    </h1>
+
+    <!-- INTERNAL CSS -->
+    <h2>This is Internal CSS</h2>
+    <p>This paragraph is styled using Internal CSS.</p>
+
+    <!-- EXTERNAL CSS -->
+    <div class="external">
+        This content is styled using External CSS.
+    </div>
+
+</body>
+</html>
